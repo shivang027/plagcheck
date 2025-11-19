@@ -7,16 +7,40 @@ def signup(request):
     if request.method == "POST":
         email = request.POST.get("email")
         password = request.POST.get("password")
+        confirm_password = request.POST.get("confirm_password")
+
+        # Check password match
+        if password != confirm_password:
+            messages.error(request, "Passwords do not match.")
+            return redirect("signup")
+
+        # Check length manually
+        if len(password) < 6:
+            messages.error(request, "Password must be at least 6 characters long.")
+            return redirect("signup")
 
         try:
             user = auth.create_user_with_email_and_password(email, password)
             messages.success(request, "Account created successfully!")
             return redirect("login")
+
         except Exception as e:
-            messages.error(request, "Signup failed: " + str(e))
+            error_msg = str(e)
+
+            # Clean Firebase errors
+            if "WEAK_PASSWORD" in error_msg:
+                messages.error(request, "Password is too weak. Must be at least 6 characters.")
+            elif "EMAIL_EXISTS" in error_msg:
+                messages.error(request, "This email is already registered.")
+            elif "INVALID_EMAIL" in error_msg:
+                messages.error(request, "Invalid email address.")
+            else:
+                messages.error(request, "Signup failed. Please try again.")
+
             return redirect("signup")
 
     return render(request, "auth/register.html")
+
 
 
 # ------------ LOGIN ------------------
