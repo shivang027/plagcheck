@@ -65,7 +65,10 @@ def dashboard(request):
     if "firebase_user" not in request.session:
         return redirect("login")
 
-    return render(request, "auth/dashboard.html")
+    theme = request.session.get("theme", "light-theme")
+
+    return render(request, "auth/dashboard.html", {"theme": theme})
+
 
 
 # ------------ LOGOUT ------------------
@@ -89,4 +92,10 @@ def forgot_password(request):
             return redirect("forgot_password")
 
     return render(request, "auth/forgot_password.html")
+
+
+def toggle_theme(request):
+    current = request.session.get('theme', 'light-theme')
+    request.session['theme'] = 'dark-theme' if current == 'light-theme' else 'light-theme'
+    return redirect(request.META.get('HTTP_REFERER', '/'))
 

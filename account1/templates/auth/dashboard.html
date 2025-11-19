@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <!-- Link your CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'account1/styles.css' %}">
+</head>
+<body class="light-theme">
+    <div class="dashboard-container">
+        <!-- User Info -->
+        <h2>Welcome, {{ request.user.username }}</h2>
+        <p>Email: {{ request.user.email }}</p>
+
+        <!-- Theme Toggle -->
+        <div class="theme-toggle">
+            <button id="theme-btn">Switch Theme</button>
+        </div>
+
+ 
+   
+
+    <!-- Theme Toggle Script -->
+    <script>
+        const body = document.body;
+        const btn = document.getElementById("theme-btn");
+
+        // Load saved theme from localStorage
+        if(localStorage.getItem("theme")) {
+            body.className = localStorage.getItem("theme");
+        }
+
+        btn.addEventListener("click", () => {
+            if(body.classList.contains("light-theme")) {
+                body.className = "dark-theme";
+                localStorage.setItem("theme", "dark-theme");
+            } else {
+                body.className = "light-theme";
+                localStorage.setItem("theme", "light-theme");
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,52 +1,66 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Signup</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <title>Create Account</title>
+    <link rel="stylesheet" href="{% static 'account1/auth.css' %}">
 </head>
-<body class="bg-light">
 
-<div class="container mt-5" style="max-width: 450px;">
-    <div class="card shadow">
-        <div class="card-body">
-            <h3 class="text-center mb-4">Create Account</h3>
+<body>
+<div class="auth-container">
+    <div class="auth-box">
 
-            <!-- Show Django messages -->
-            {% if messages %}
+        <h2>Create Account</h2>
+
+        <!-- Django Messages -->
+        {% if messages %}
+            <div class="msg-box">
                 {% for message in messages %}
-                    <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                    <p class="msg {{ message.tags }}">{{ message }}</p>
                 {% endfor %}
-            {% endif %}
+            </div>
+        {% endif %}
 
-            <form method="post">
-                {% csrf_token %}
+        <form method="post">
+            {% csrf_token %}
 
-                <div class="mb-3">
-                    <label class="form-label">Email</label>
-                    <input type="email" name="email" required class="form-control">
-                </div>
+            <label>Email</label>
+            <input type="email" name="email" required>
 
-                <div class="mb-3">
-                    <label class="form-label">Password</label>
-                    <input type="password" name="password" required class="form-control">
-                </div>
+            <label>Password</label>
+            <input type="password" id="password" name="password" required>
 
-                <div class="mb-3">
-                    <label class="form-label">Confirm Password</label>
-                    <input type="password" name="confirm_password" required class="form-control">
-                </div>
+            <label>Confirm Password</label>
+            <input type="password" id="cpassword" name="cpassword" required>
 
-                <button type="submit" class="btn btn-primary w-100">Sign Up</button>
-            </form>
+            <p id="pass-error" class="error-text"></p>
 
-            <p class="mt-3 text-center">
-                Already have an account?
-                <a href="{% url 'login' %}">Login</a>
-            </p>
-        </div>
+            <button type="submit" class="btn">Sign Up</button>
+        </form>
+
+        <p class="switch-link">
+            Already have an account?
+            <a href="{% url 'login' %}">Login</a>
+        </p>
+
     </div>
 </div>
+
+<script>
+    // Password matching check
+    const pass = document.getElementById("password");
+    const cpass = document.getElementById("cpassword");
+    const err = document.getElementById("pass-error");
+
+    cpass.addEventListener("input", () => {
+        if (pass.value !== cpass.value) {
+            err.textContent = "Passwords do not match";
+        } else {
+            err.textContent = "";
+        }
+    });
+</script>
 
 </body>
 </html>
