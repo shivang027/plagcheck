@@ -48,3 +48,21 @@ def dashboard(request):
 def logout(request):
     request.session.flush()
     return redirect("login")
+  
+  
+  
+# ------------ FORGOT PASSWORD ------------------
+def forgot_password(request):
+    if request.method == "POST":
+        email = request.POST.get("email")
+
+        try:
+            auth.send_password_reset_email(email)
+            messages.success(request, "Password reset link sent to your email!")
+            return redirect("forgot_password")
+        except Exception as e:
+            messages.error(request, "Error sending reset email: " + str(e))
+            return redirect("forgot_password")
+
+    return render(request, "auth/forgot_password.html")
+
