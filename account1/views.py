@@ -60,14 +60,6 @@ def login(request):
     return render(request, "auth/login.html")
 
 
-# ------------ DASHBOARD ------------------
-def dashboard(request):
-    if "firebase_user" not in request.session:
-        return redirect("login")
-
-    theme = request.session.get("theme", "light-theme")
-
-    return render(request, "auth/dashboard.html", {"theme": theme})
 
 
 

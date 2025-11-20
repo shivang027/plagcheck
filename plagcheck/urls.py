@@ -16,7 +16,9 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from plagcheck import views
 
 urlpatterns = [
     path('auth/', include('account1.urls')),
+    path("", include("dashboard1.urls")),
 ]
