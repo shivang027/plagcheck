@@ -1,0 +1,6 @@
+<form action="" method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <input type="file" name="file_input" accept=".pdf,.doc,.docx,.txt" required>
+    <button type="submit">Extract & Continue</button>
+</form>
+

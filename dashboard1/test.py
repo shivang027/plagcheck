@@ -31,3 +31,8 @@ night restrictions. This is helpful at any time.
 overall, highlighted = highlight_html(text)
 print("AI Probability:", overall)
 print(highlighted)
+
+from file_detect import extract_text
+file = "uploads/sample.pdf"     # any PDF / DOCX / TXT
+text = extract_text(file)
+print(text)

@@ -3,37 +3,368 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Dashboard</title>
-    <!-- Link your CSS -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Content Detection Suite</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
     <link rel="stylesheet" href="{% static 'account1/styles.css' %}">
+
+    <style>
+        :root {
+            /* Light Theme Colors */
+            --bg-primary-light: #f8fafc;
+            --bg-secondary-light: #ffffff;
+            --text-primary-light: #1e293b;
+            --text-secondary-light: #64748b;
+            --accent-light: #3b82f6;
+            --accent-hover-light: #2563eb;
+            --danger-light: #ef4444;
+            --danger-hover-light: #dc2626;
+            --card-shadow-light: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+            --card-shadow-hover-light: 0 20px 40px -10px rgba(0, 0, 0, 0.1), 0 10px 15px -5px rgba(0, 0, 0, 0.05);
+            
+            /* Dark Theme Colors */
+            --bg-primary-dark: #0f172a;
+            --bg-secondary-dark: #1e293b;
+            --text-primary-dark: #f1f5f9;
+            --text-secondary-dark: #94a3b8;
+            --accent-dark: #60a5fa;
+            --accent-hover-dark: #3b82f6;
+            --danger-dark: #f87171;
+            --danger-hover-dark: #ef4444;
+            --card-shadow-dark: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.2);
+            --card-shadow-hover-dark: 0 20px 40px -10px rgba(0, 0, 0, 0.4), 0 10px 15px -5px rgba(0, 0, 0, 0.3);
+            
+            /* Common Variables */
+            --border-radius: 16px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: var(--transition);
+            min-height: 100vh;
+        }
+
+        /* Light Theme */
+        .light-theme {
+            --bg-primary: var(--bg-primary-light);
+            --bg-secondary: var(--bg-secondary-light);
+            --text-primary: var(--text-primary-light);
+            --text-secondary: var(--text-secondary-light);
+            --accent: var(--accent-light);
+            --accent-hover: var(--accent-hover-light);
+            --danger: var(--danger-light);
+            --danger-hover: var(--danger-hover-light);
+            --card-shadow: var(--card-shadow-light);
+            --card-shadow-hover: var(--card-shadow-hover-light);
+        }
+
+        /* Dark Theme */
+        .dark-theme {
+            --bg-primary: var(--bg-primary-dark);
+            --bg-secondary: var(--bg-secondary-dark);
+            --text-primary: var(--text-primary-dark);
+            --text-secondary: var(--text-secondary-dark);
+            --accent: var(--accent-dark);
+            --accent-hover: var(--accent-hover-dark);
+            --danger: var(--danger-dark);
+            --danger-hover: var(--danger-hover-dark);
+            --card-shadow: var(--card-shadow-dark);
+            --card-shadow-hover: var(--card-shadow-hover-dark);
+        }
+
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .welcome-section {
+            background: var(--bg-secondary);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+        }
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), #8b5cf6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 32px;
+            color: white;
+            font-weight: 600;
+        }
+
+        .welcome-section h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .welcome-section p {
+            color: var(--text-secondary);
+            font-size: 16px;
+            margin-bottom: 24px;
+        }
+
+        .user-email {
+            background: rgba(59, 130, 246, 0.1);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            color: var(--accent);
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            font-size: 14px;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: var(--danger-hover);
+            transform: translateY(-2px);
+        }
+
+        .links-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: var(--bg-secondary);
+            padding: 40px 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow);
+            color: var(--text-primary);
+            transition: var(--transition);
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), #8b5cf6);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--card-shadow-hover);
+        }
+
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: rgba(59, 130, 246, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            font-size: 28px;
+            color: var(--accent);
+        }
+
+        .card h3 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .card p {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-container {
+                padding: 20px 15px;
+            }
+            
+            .welcome-section {
+                padding: 30px 20px;
+            }
+            
+            .links-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .button-group {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 200px;
+                justify-content: center;
+            }
+        }
+    </style>
 </head>
+
 <body class="light-theme">
     <div class="dashboard-container">
-        <!-- User Info -->
-        <h2>Welcome, {{ request.user.username }}</h2>
-        <p>Email: {{ request.user.email }}</p>
-
-        <!-- Theme Toggle -->
-        <div class="theme-toggle">
-            <button id="theme-btn">Switch Theme</button>
+        <div class="header">
+            <div class="welcome-section">
+                <div class="avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+                <h1>Welcome back, {{ request.user.username }}</h1>
+                {% if request.user.email %}
+                    <div class="user-email">{{ request.user.email }}</div>
+                {% else %}
+                    <div class="user-email" style="background: rgba(239, 68, 68, 0.1); color: var(--danger);">
+                        Email not available
+                    </div>
+                {% endif %}
+                <div class="button-group">
+                    <button id="theme-btn" class="btn btn-primary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                        Switch Theme
+                    </button>
+                    <a href="{% url 'logout' %}" class="btn btn-danger" onclick="return confirm('Are you sure you want to logout?');">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16 17 21 12 16 7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
+                        Logout
+                    </a>
+                </div>
+            </div>
         </div>
 
- 
-   
+        <div class="links-section">
+            <a href="{% url 'text_detect' %}" class="card">
+                <div class="card-icon">
+                    🔤
+                </div>
+                <h3>Text Detection</h3>
+                <p>Paste or write text to analyze content instantly with our advanced AI detection system.</p>
+            </a>
 
-    <!-- Theme Toggle Script -->
+            <a href="{% url 'image_detect' %}" class="card">
+                <div class="card-icon">
+                    🖼️
+                </div>
+                <h3>Image Detection</h3>
+                <p>Upload an image and let our AI process and detect contents with high accuracy.</p>
+            </a>
+
+            <a href="{% url 'file_detect' %}" class="card">
+                <div class="card-icon">
+                    📂
+                </div>
+                <h3>File Detection</h3>
+                <p>Upload PDF, DOCX, or TXT files and extract text for comprehensive analysis.</p>
+            </a>
+        </div>
+
+        <div class="footer">
+            <p>Content Detection Suite &copy; {% now "Y" %}</p>
+        </div>
+    </div>
+
     <script>
         const body = document.body;
         const btn = document.getElementById("theme-btn");
 
-        // Load saved theme from localStorage
-        if(localStorage.getItem("theme")) {
+        // Check for saved theme preference or respect OS preference
+        if (localStorage.getItem("theme")) {
             body.className = localStorage.getItem("theme");
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            body.className = "dark-theme";
         }
 
         btn.addEventListener("click", () => {
-            if(body.classList.contains("light-theme")) {
+            if (body.classList.contains("light-theme")) {
                 body.className = "dark-theme";
                 localStorage.setItem("theme", "dark-theme");
             } else {

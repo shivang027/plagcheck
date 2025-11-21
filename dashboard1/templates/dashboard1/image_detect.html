@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Face Detector</title>
+    <style>
+        body { font-family: Arial; background: #f7f7f7; padding: 40px; }
+        .box { background: #fff; padding: 20px; border-radius: 6px; width: 500px; margin: auto; text-align: center; }
+        img { width: 260px; border-radius: 6px; margin-top: 15px; }
+        table { width: 100%; margin-top: 20px; border-collapse: collapse; }
+        th, td { padding: 8px; border-bottom: 1px solid #ddd; }
+        .ai { color: red; font-weight: bold; }
+        .real { color: green; font-weight: bold; }
+        #previewImg { display: none; }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h1>AI Face Detector</h1>
+
+    <form action="" method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <input type="file" name="image" id="imageInput" accept="image/*" required>
+        <br><br>
+
+        <!-- live preview (no save, no base64) -->
+        <img id="previewImg" alt="Preview Image">
+
+        <br><br>
+        <button type="submit">Detect</button>
+    </form>
+
+    {% if result %}
+        <h2>Result:</h2>
+        <p>Status:
+            {% if result.is_ai_generated %}
+                <span class="ai">AI-Generated</span>
+            {% else %}
+                <span class="real">Real Human Face</span>
+            {% endif %}
+        </p>
+
+        <p><b>AI Confidence:</b> {{ result.ai_confidence }}%</p>
+        <p><b>Real Confidence:</b> {{ result.real_confidence }}%</p>
+
+        <table>
+            <tr><th>Top Predictions</th><th>Confidence</th></tr>
+            {% for key, val in result.top_predictions.items %}
+            <tr>
+                <td>{{ key }}</td>
+                <td>{{ val }}%</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% endif %}
+</div>
+
+<script>
+document.getElementById("imageInput").addEventListener("change", function(event) {
+    let file = event.target.files[0];
+    if (file) {
+        document.getElementById("previewImg").src = URL.createObjectURL(file);
+        document.getElementById("previewImg").style.display = "block";
+    }
+});
+</script>
+
+</body>
+</html>

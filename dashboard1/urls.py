@@ -3,4 +3,7 @@ from dashboard1 import views
 
 urlpatterns = [
     path("", views.dashboard, name="dashboard"),
+    path("text/", views.text_detect, name="text_detect"),
+    path("image/", views.image_ai_detector, name="image_detect"),
+    path("file/", views.file_extract, name="file_detect"),
 ]
