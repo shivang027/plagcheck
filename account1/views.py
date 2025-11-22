@@ -44,6 +44,11 @@ def signup(request):
 
 
 # ------------ LOGIN ------------------
+from django.shortcuts import render, redirect
+from django.contrib import messages
+from dashboard1.models import UserProfile
+import pyrebase
+
 def login(request):
     if request.method == "POST":
         email = request.POST.get("email")
@@ -51,13 +56,38 @@ def login(request):
 
         try:
             user = auth.sign_in_with_email_and_password(email, password)
-            request.session["firebase_user"] = user["idToken"]
+
+            user_info = auth.get_account_info(user['idToken'])
+            user_email = user_info['users'][0].get('email')
+
+            
+
+            # Save in session
+            request.session['firebase_user'] = user['idToken']
+            request.session['user_email'] = user_email
+            request.session.set_expiry(0)  
+            request.session.modified = True
+
+            # 🔥 Create profile in SQLite if not exists
+            UserProfile.objects.get_or_create(
+                email=user_email,
+                defaults={
+                    "username": user_email.split("@")[0],
+                    "score": 0
+                }
+            )
+
             return redirect("dashboard")
+
         except Exception as e:
+            
             messages.error(request, "Invalid email or password")
             return redirect("login")
 
     return render(request, "auth/login.html")
+
+
+
 
 
 

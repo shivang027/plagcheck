@@ -4,374 +4,797 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard </title>
+    <title>CAP - Content Analysis Platform</title>
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
     <link rel="stylesheet" href="{% static 'account1/styles.css' %}">
 
     <style>
-        :root {
-            /* Light Theme Colors */
-            --bg-primary-light: #f8fafc;
-            --bg-secondary-light: #ffffff;
-            --text-primary-light: #1e293b;
-            --text-secondary-light: #64748b;
-            --accent-light: #3b82f6;
-            --accent-hover-light: #2563eb;
-            --danger-light: #ef4444;
-            --danger-hover-light: #dc2626;
-            --card-shadow-light: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
-            --card-shadow-hover-light: 0 20px 40px -10px rgba(0, 0, 0, 0.1), 0 10px 15px -5px rgba(0, 0, 0, 0.05);
-            
-            /* Dark Theme Colors */
-            --bg-primary-dark: #0f172a;
-            --bg-secondary-dark: #1e293b;
-            --text-primary-dark: #f1f5f9;
-            --text-secondary-dark: #94a3b8;
-            --accent-dark: #60a5fa;
-            --accent-hover-dark: #3b82f6;
-            --danger-dark: #f87171;
-            --danger-hover-dark: #ef4444;
-            --card-shadow-dark: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.2);
-            --card-shadow-hover-dark: 0 20px 40px -10px rgba(0, 0, 0, 0.4), 0 10px 15px -5px rgba(0, 0, 0, 0.3);
-            
-            /* Common Variables */
-            --border-radius: 16px;
-            --transition: all 0.3s ease;
-        }
-
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #3b82f6;
+            --secondary: #7c3aed;
+            --secondary-dark: #6d28d9;
+            --accent: #06b6d4;
+            --accent-dark: #0891b2;
+            --success: #10b981;
+            --success-dark: #059669;
+            --danger: #ef4444;
+            --danger-dark: #dc2626;
+            --warning: #f59e0b;
+            --warning-dark: #d97706;
+            --light: #f8fafc;
+            --light-gray: #f1f5f9;
+            --gray: #64748b;
+            --dark: #1e293b;
+            --dark-gray: #334155;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --border-radius: 12px;
+            --border-radius-lg: 16px;
         }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background: var(--bg-primary);
-            color: var(--text-primary);
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: var(--dark);
             line-height: 1.6;
-            transition: var(--transition);
             min-height: 100vh;
+            padding-bottom: 40px;
         }
 
-        /* Light Theme */
-        .light-theme {
-            --bg-primary: var(--bg-primary-light);
-            --bg-secondary: var(--bg-secondary-light);
-            --text-primary: var(--text-primary-light);
-            --text-secondary: var(--text-secondary-light);
-            --accent: var(--accent-light);
-            --accent-hover: var(--accent-hover-light);
-            --danger: var(--danger-light);
-            --danger-hover: var(--danger-hover-light);
-            --card-shadow: var(--card-shadow-light);
-            --card-shadow-hover: var(--card-shadow-hover-light);
-        }
-
-        /* Dark Theme */
-        .dark-theme {
-            --bg-primary: var(--bg-primary-dark);
-            --bg-secondary: var(--bg-secondary-dark);
-            --text-primary: var(--text-primary-dark);
-            --text-secondary: var(--text-secondary-dark);
-            --accent: var(--accent-dark);
-            --accent-hover: var(--accent-hover-dark);
-            --danger: var(--danger-dark);
-            --danger-hover: var(--danger-hover-dark);
-            --card-shadow: var(--card-shadow-dark);
-            --card-shadow-hover: var(--card-shadow-hover-dark);
-        }
-
-        .dashboard-container {
-            max-width: 1200px;
+        .container {
+            max-width: 1280px;
             margin: 0 auto;
-            padding: 40px 20px;
+            padding: 0 20px;
         }
 
-        .header {
-            text-align: center;
-            margin-bottom: 60px;
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 16px 0;
+            box-shadow: var(--shadow-lg);
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
-        .welcome-section {
-            background: var(--bg-secondary);
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            font-size: 28px;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--primary);
+            width: 58px;
+            height: 48px;
             border-radius: var(--border-radius);
-            padding: 40px;
-            box-shadow: var(--card-shadow);
-            margin-bottom: 40px;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
-            position: relative;
-        }
-
-        .avatar {
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--accent), #8b5cf6);
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto 20px;
-            font-size: 32px;
-            color: white;
-            font-weight: 600;
-        }
-
-        .welcome-section h1 {
-            font-size: 28px;
             font-weight: 700;
-            margin-bottom: 8px;
-            color: var(--text-primary);
+            box-shadow: var(--shadow);
         }
 
-        .welcome-section p {
-            color: var(--text-secondary);
-            font-size: 16px;
-            margin-bottom: 24px;
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
         }
 
-        .user-email {
-            background: rgba(59, 130, 246, 0.1);
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 14px;
-            color: var(--accent);
-            display: inline-block;
-            margin-bottom: 20px;
-        }
-
-        .button-group {
+        .nav-buttons {
             display: flex;
             gap: 12px;
-            justify-content: center;
-            flex-wrap: wrap;
         }
 
         .btn {
-            padding: 12px 24px;
-            font-size: 14px;
-            font-weight: 500;
-            border: none;
+            padding: 10px 20px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
             cursor: pointer;
-            border-radius: 50px;
             transition: var(--transition);
-            display: inline-flex;
+            border: none;
+            display: flex;
             align-items: center;
             gap: 8px;
             text-decoration: none;
+            font-size: 14px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: white;
+            transform: translateY(-2px);
         }
 
         .btn-primary {
             background: var(--accent);
             color: white;
+            box-shadow: var(--shadow);
         }
 
         .btn-primary:hover {
-            background: var(--accent-hover);
+            background: var(--accent-dark);
             transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
         }
 
-        .btn-danger {
-            background: var(--danger);
-            color: white;
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 80px 0 60px;
+            max-width: 800px;
+            margin: 0 auto;
         }
 
-        .btn-danger:hover {
-            background: var(--danger-hover);
-            transform: translateY(-2px);
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800;
+            line-height: 1.2;
         }
 
-        .links-section {
+        .hero p {
+            font-size: 18px;
+            color: var(--gray);
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        /* Cards Section */
+        .cards-section {
+            margin: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 36px;
+            color: var(--dark);
+            font-weight: 700;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        .cards-container {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 30px;
-            margin-top: 40px;
         }
 
         .card {
-            background: var(--bg-secondary);
-            padding: 40px 30px;
-            border-radius: var(--border-radius);
-            box-shadow: var(--card-shadow);
-            color: var(--text-primary);
+            background: var(--card-bg);
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
             transition: var(--transition);
-            text-decoration: none;
             display: flex;
             flex-direction: column;
+            text-decoration: none;
+            color: inherit;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .card-icon {
+            height: 140px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
             align-items: center;
-            text-align: center;
+            justify-content: center;
+            font-size: 52px;
+            color: white;
             position: relative;
             overflow: hidden;
         }
 
-        .card::before {
+        .card-icon:after {
             content: '';
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
-            height: 4px;
-            background: linear-gradient(90deg, var(--accent), #8b5cf6);
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 100%);
         }
 
-        .card:hover {
-            transform: translateY(-8px);
-            box-shadow: var(--card-shadow-hover);
-        }
-
-        .card-icon {
-            width: 70px;
-            height: 70px;
-            border-radius: 50%;
-            background: rgba(59, 130, 246, 0.1);
+        .card-content {
+            padding: 28px;
+            flex-grow: 1;
             display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 24px;
-            font-size: 28px;
-            color: var(--accent);
+            flex-direction: column;
         }
 
         .card h3 {
             font-size: 22px;
-            font-weight: 600;
             margin-bottom: 16px;
+            color: var(--dark);
+            font-weight: 700;
         }
 
         .card p {
-            font-size: 15px;
-            color: var(--text-secondary);
+            color: var(--gray);
+            margin-bottom: 24px;
+            flex-grow: 1;
             line-height: 1.6;
         }
 
-        .footer {
+        .card-btn {
+            align-self: flex-start;
+            padding: 12px 24px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .card-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Voting Section */
+        .voting-section {
+            margin-top: 80px;
+        }
+
+        .voting-container {
+            background: var(--card-bg);
+            border-radius: var(--border-radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .voting-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .voting-title {
+            font-size: 28px;
+            color: var(--dark);
+            font-weight: 700;
+        }
+
+        .score-display {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            box-shadow: var(--shadow);
+        }
+
+        .voting-description {
             text-align: center;
-            margin-top: 60px;
+            margin-bottom: 30px;
+            color: var(--gray);
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .voting-description strong {
+            color: var(--primary);
+        }
+
+        .images-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+
+        .image-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .image-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .image-actions {
+            padding: 20px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .vote-btn {
+            flex: 1;
+            padding: 10px 16px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .vote-real {
+            background: var(--success);
+            color: white;
+        }
+
+        .vote-real:hover {
+            background: var(--success-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .vote-ai {
+            background: var(--danger);
+            color: white;
+        }
+
+        .vote-ai:hover {
+            background: var(--danger-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        .image-title {
+            padding: 0 20px 20px;
+            font-weight: 600;
+            color: var(--dark);
+            text-align: center;
+            font-size: 16px;
+        }
+
+        /* Show More Button */
+        .show-more-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .show-more-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-lg);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .show-more-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .show-more-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 80px;
             padding-top: 30px;
-            border-top: 1px solid rgba(0, 0, 0, 0.05);
-            color: var(--text-secondary);
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            color: var(--gray);
             font-size: 14px;
         }
 
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .container {
+                padding: 0 24px;
+            }
+            
+            .hero h1 {
+                font-size: 42px;
+            }
+        }
+
         @media (max-width: 768px) {
-            .dashboard-container {
-                padding: 20px 15px;
-            }
-            
-            .welcome-section {
-                padding: 30px 20px;
-            }
-            
-            .links-section {
-                grid-template-columns: 1fr;
-            }
-            
-            .button-group {
+            .header-content {
                 flex-direction: column;
-                align-items: center;
+                gap: 16px;
+            }
+            
+            .logo {
+                justify-content: center;
+            }
+            
+            .nav-buttons {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .hero {
+                padding: 60px 0 40px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+            
+            .cards-container {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            
+            .voting-header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .voting-container {
+                padding: 30px 24px;
+            }
+            
+            .images-grid {
+                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 16px;
+            }
+            
+            .logo-text {
+                font-size: 20px;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+                width: 100%;
             }
             
             .btn {
-                width: 200px;
+                width: 100%;
                 justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .card-content {
+                padding: 24px;
+            }
+            
+            .voting-container {
+                padding: 24px 16px;
+            }
+            
+            .images-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .image-actions {
+                flex-direction: column;
             }
         }
     </style>
 </head>
 
-<body class="light-theme">
-    <div class="dashboard-container">
-        <div class="header">
-            <div class="welcome-section">
-                <div class="avatar">
-                    {{ request.user.username|first|upper }}
-                </div>
-                <h1>Welcome back, {{ request.user.username }}</h1>
-                {% if request.user.email %}
-                    <div class="user-email">{{ request.user.email }}</div>
-                {% else %}
-                    <div class="user-email" style="background: rgba(239, 68, 68, 0.1); color: var(--danger);">
-                        Email not available
-                    </div>
-                {% endif %}
-                <div class="button-group">
-                    <button id="theme-btn" class="btn btn-primary">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                        </svg>
-                        Switch Theme
-                    </button>
-                    <a href="{% url 'logout' %}" class="btn btn-danger" onclick="return confirm('Are you sure you want to logout?');">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-                            <polyline points="16 17 21 12 16 7"></polyline>
-                            <line x1="21" y1="12" x2="9" y2="12"></line>
-                        </svg>
-                        Logout
-                    </a>
-                </div>
+<body>
+    <!-- Header -->
+<header>
+    <div class="container">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">CAP</div>
+                
+            </div>
+            <div class="nav-buttons">
+                <a href="{% url 'portfolio' %}" class="btn btn-outline">
+                    <i class="fas fa-user"></i> Portfolio
+                </a>
+
+                <!-- ⭐ Leaderboard Button Added -->
+                <a href="{% url 'leaderboard' %}" class="btn btn-warning">
+                    <i class="fas fa-trophy"></i> Leaderboard
+                </a>
+
+                <a href="{% url 'logout' %}" class="btn btn-primary" onclick="return confirm('Are you sure you want to logout?');">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
             </div>
         </div>
-
-        <div class="links-section">
-            <a href="{% url 'text_detect' %}" class="card">
-                <div class="card-icon">
-                    🔤
-                </div>
-                <h3>Text Detection</h3>
-                <p>Paste or write text to analyze content instantly with our advanced AI detection system.</p>
-            </a>
-
-            <a href="{% url 'image_detect' %}" class="card">
-                <div class="card-icon">
-                    🖼️
-                </div>
-                <h3>Image Detection</h3>
-                <p>Upload an image and let our AI process and detect contents with high accuracy.</p>
-            </a>
-
-            <a href="{% url 'file_detect' %}" class="card">
-                <div class="card-icon">
-                    📂
-                </div>
-                <h3>File Detection</h3>
-                <p>Upload PDF, DOCX, or TXT files and extract text for comprehensive analysis.</p>
-            </a>
-        </div>
-
-        <div class="footer">
-            <p>Content Detection Suite &copy; {% now "Y" %}</p>
-        </div>
     </div>
+</header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Advanced AI Content Detection</h1>
+            <p>Our platform uses cutting-edge machine learning to identify AI-generated content across text, images, and documents. Verify authenticity with precision and confidence.</p>
+        </div>
+    </section>
+
+    <!-- Cards Section -->
+    <section class="cards-section">
+        <div class="container">
+            <h2 class="section-title">Detection Services</h2>
+            <div class="cards-container">
+                <!-- Text Detection Card -->
+                <a href="{% url 'text_detect' %}" class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-font"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Text Detection</h3>
+                        <p>Analyze written content to determine if it was generated by AI models like GPT-3, GPT-4, or other language models with advanced pattern recognition.</p>
+                        <div class="card-btn">
+                            <i class="fas fa-arrow-right"></i> Analyze Text
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Image Detection Card -->
+                <a href="{% url 'image_detect' %}" class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-image"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>Image Detection</h3>
+                        <p>Upload images to check if they were created by AI systems like DALL-E, Midjourney, or Stable Diffusion with visual artifact analysis.</p>
+                        <div class="card-btn">
+                            <i class="fas fa-arrow-right"></i> Analyze Image
+                        </div>
+                    </div>
+                </a>
+
+                <!-- File Detection Card -->
+                <a href="{% url 'file_detect' %}" class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-file"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3>File Detection</h3>
+                        <p>Upload documents in various formats (PDF, DOCX, TXT) to scan for AI-generated content while preserving document structure and formatting.</p>
+                        <div class="card-btn">
+                            <i class="fas fa-arrow-right"></i> Analyze File
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Voting Section -->
+    <section class="voting-section">
+        <div class="container">
+            <div class="voting-container">
+                <div class="voting-header">
+                    <h2 class="voting-title">Real or AI-Generated?</h2>
+                    <div class="score-display">Your Score: {{ score }}</div>
+                </div>
+                
+                <p class="voting-description">Help improve our AI by voting on these images. Each correct vote earns you <strong>+10 points</strong> toward your score.</p>
+                
+                <div class="images-grid" id="imagesGrid">
+                    {% for img in images %}
+                    <div class="image-card {% if forloop.counter > 5 %}hidden{% endif %}" data-image-id="{{ img.id }}" id="card-{{ img.id }}">
+                      {% if "base64" in img.image_url or img.image_url|slice:":4" == "/9j/" %}
+    <img src="data:image/jpeg;base64,{{ img.image_url }}" alt="{{ img.title }}">
+{% else %}
+    <img src="{{ img.image_url }}" alt="{{ img.title }}">
+{% endif %}
+
+                        <div class="image-title">{{ img.title }}</div>
+                        <div class="image-actions">
+                            {% if img.id in voted_image_ids %}
+                                <button class="vote-btn vote-real btn-disabled" disabled>Real</button>
+                                <button class="vote-btn vote-ai btn-disabled" disabled>AI Generated</button>
+                            {% else %}
+                                <button class="vote-btn vote-real" data-pred="Real" onclick="submitVote(event, {{ img.id }})">Real</button>
+                                <button class="vote-btn vote-ai" data-pred="AI" onclick="submitVote(event, {{ img.id }})">AI Generated</button>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Show More Button -->
+                {% if images|length > 5 %}
+                <div class="show-more-container">
+                    <button class="show-more-btn" id="showMoreBtn">
+                        <i class="fas fa-chevron-down"></i>
+                        Show More Images
+                    </button>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>CONTENT AUTHENTICITY PLATFORM &copy; {% now "Y" %}. All rights reserved.</p>
+        </div>
+    </footer>
 
     <script>
-        const body = document.body;
-        const btn = document.getElementById("theme-btn");
-
-        // Check for saved theme preference or respect OS preference
-        if (localStorage.getItem("theme")) {
-            body.className = localStorage.getItem("theme");
-        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-            body.className = "dark-theme";
-        }
-
-        btn.addEventListener("click", () => {
-            if (body.classList.contains("light-theme")) {
-                body.className = "dark-theme";
-                localStorage.setItem("theme", "dark-theme");
-            } else {
-                body.className = "light-theme";
-                localStorage.setItem("theme", "light-theme");
+        // Show More functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const showMoreBtn = document.getElementById('showMoreBtn');
+            const hiddenImages = document.querySelectorAll('.image-card.hidden');
+            
+            if (showMoreBtn && hiddenImages.length > 0) {
+                showMoreBtn.addEventListener('click', function() {
+                    // Show all hidden images
+                    hiddenImages.forEach(img => {
+                        img.classList.remove('hidden');
+                    });
+                    
+                    // Hide the show more button
+                    showMoreBtn.style.display = 'none';
+                });
             }
         });
+
+        // CSRF helper
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let c of cookies) {
+                    const cookie = c.trim();
+                    if (cookie.startsWith(name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+        const csrftoken = getCookie('csrftoken');
+
+        // Vote submission
+        async function submitVote(evt, imageId) {
+            evt.preventDefault();
+
+            // find prediction from clicked button
+            const btn = evt.currentTarget;
+            const pred = btn.getAttribute('data-pred');
+
+            // disable buttons immediately for UX
+            const container = document.getElementById('card-' + imageId);
+            const btns = container.querySelectorAll('.vote-btn');
+            btns.forEach(b => { 
+                b.disabled = true; 
+                b.classList.add('btn-disabled'); 
+            });
+
+            try {
+                const form = new FormData();
+                form.append('image_id', imageId);
+                form.append('prediction', pred);
+
+                const resp = await fetch("{% url 'submit_vote' %}", {
+                    method: 'POST',
+                    headers: {'X-CSRFToken': csrftoken},
+                    body: form
+                });
+
+                const data = await resp.json();
+                if (!data.ok) {
+                    // show error and re-enable buttons if duplicate vote
+                    alert(data.error || 'Vote failed');
+                    btns.forEach(b => { 
+                        b.disabled = false; 
+                        b.classList.remove('btn-disabled'); 
+                    });
+                    return;
+                }
+
+                // success — update score display
+                document.querySelector('.score-display').innerText = 'Your Score: ' + data.new_score;
+            } catch (err) {
+                console.error(err);
+                alert('Network error — try again.');
+                btns.forEach(b => { 
+                    b.disabled = false; 
+                    b.classList.remove('btn-disabled'); 
+                });
+            }
+        }
     </script>
 </body>
 </html>

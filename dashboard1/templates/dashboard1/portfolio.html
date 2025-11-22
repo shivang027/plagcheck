@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Portfolio</title>
+    <style>
+        body { font-family: Inter, sans-serif; padding: 40px; background: #f2f6ff; }
+        .card {
+            background: #fff;
+            padding: 30px;
+            max-width: 650px;
+            margin: 0 auto;
+            border-radius: 14px;
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+        .avatar {
+            width: 90px; height: 90px; border-radius: 50%;
+            background: #3b82f6; color: white;
+            font-size: 42px; display: flex;
+            align-items: center; justify-content: center;
+            margin: 0 auto 20px;
+        }
+        .score {
+            background: rgba(59,130,246,0.1);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        table {
+            width: 100%; margin-top: 30px; border-collapse: collapse;
+        }
+        th, td {
+            padding: 8px 12px; border-bottom: 1px solid #ddd; text-align: center;
+        }
+        th { background: #e7efff; }
+        h3 { margin-top: 40px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="avatar">{{ username|first|upper }}</div>
+        <h2>{{ username }}</h2>
+        <p>{{ email }}</p>
+        <p class="score">Score: {{ score }}</p>
+        <br>
+        <a href="{% url 'dashboard' %}">⬅ Back to Dashboard</a>
+
+        <!-- TEXT HISTORY -->
+        <h3>📝 Text Detection History</h3>
+        {% if text_history %}
+        <table>
+            <tr>
+                <th>Hashcode</th>
+                <th>Date</th>
+            </tr>
+            {% for h in text_history %}
+            <tr>
+                <td>{{ h.hashcode }}</td>
+                <td>{{ h.created_at|date:"Y-m-d H:i" }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+            <p>No text detection history available.</p>
+        {% endif %}
+
+        <!-- IMAGE HISTORY -->
+        <h3>🖼️ Image Detection History</h3>
+        {% if image_history %}
+        <table>
+            <tr>
+                <th>Hashcode</th>
+                <th>Date</th>
+            </tr>
+            {% for h in image_history %}
+            <tr>
+                <td>{{ h.hashcode }}</td>
+                <td>{{ h.created_at|date:"Y-m-d H:i" }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+            <p>No image detection history available.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

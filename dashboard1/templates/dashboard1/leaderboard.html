@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Leaderboard</title>
+    <style>
+        body {
+            background: #f8f9fa;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 60%;
+            margin: 50px auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.15);
+            padding: 25px;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th {
+            padding: 12px;
+            background: #007bff;
+            color: white;
+            font-size: 18px;
+        }
+        td {
+            padding: 12px;
+            font-size: 17px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+        tr:nth-child(odd) {
+            background: #f1f7ff;
+        }
+        .rank {
+            font-weight: bold;
+            color: #007bff;
+        }
+        .back-btn {
+            margin-top: 20px;
+            display: block;
+            text-align: center;
+        }
+        .back-btn a {
+            text-decoration: none;
+            padding: 10px 20px;
+            background: #007bff;
+            color: #fff;
+            border-radius: 6px;
+        }
+        .back-btn a:hover {
+            background: #0056c7;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🏆 Leaderboard</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Rank</th>
+                <th>User</th>
+                <th>Email</th>
+                <th>Score</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in leaders %}
+            <tr>
+                <td class="rank">{{ forloop.counter }}</td>
+                <td>{{ user.username }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.score }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="back-btn">
+        <a href="{% url 'dashboard' %}">⬅ Back to Dashboard</a>
+    </div>
+</div>
+
+</body>
+</html>
