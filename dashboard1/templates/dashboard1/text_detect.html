@@ -3,97 +3,352 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Text Detection</title>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
     <style>
-        .result-box {
-            margin-top: 20px;
-            padding: 15px;
-            background: #f1f1f1;
-            border-radius: 6px;
+        :root {
+            --primary: #3b82f6;
+            --primary-light: rgba(59, 130, 246, 0.1);
+            --secondary: #8b5cf6;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --border: #e2e8f0;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --ai-color: #ef4444;
+            --human-color: #10b981;
         }
-        .ai-score {
-            font-size: 22px;
-            font-weight: bold;
-            margin-bottom: 10px;
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
-        .highlighted-text {
-            font-size: 18px;
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0f4ff 0%, #e6f0ff 100%);
+            color: var(--text-dark);
             line-height: 1.6;
+            padding: 40px 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
+        
+        .card {
+            background: var(--white);
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 2px 2px 20px gray;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            
+        }
+        
+        h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-align: center;
+            background: linear-gradient(to right, rgb(208, 0, 0),rgb(136, 13, 30));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        
+        .subtitle {
+            color: black;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        
+        .form-container {
+            margin-bottom: 30px;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 16px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            resize: vertical;
+            min-height: 300px;
+            transition: all 0.3s ease;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: rgb(136, 13, 30);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+        
+        .word-count {
+            margin-top: 8px;
+            font-size: 14px;
+            color: black;
+            text-align: right;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(to right,rgb(208, 0, 0),rgb(136, 13, 30));
+            color: var(--white);
+            padding: 14px 28px;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.4);
+            width: 100%;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 10px -1px rgba(59, 130, 246, 0.5);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .btn svg {
+            margin-right: 10px;
+        }
+        
+        .result-box {
+            margin-top: 40px;
+            padding: 30px;
+            background: var(--bg-light);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+        
+        .ai-score {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-align: center;
+            padding: 15px;
+            border-radius: 10px;
+            background: var(--white);
+            box-shadow: var(--shadow);
+        }
+        
+        .ai-high {
+            color: var(--ai-color);
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+        
+        .ai-low {
+            color: var(--human-color);
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+        
+        .highlighted-text {
+            font-size: 16px;
+            line-height: 1.8;
+            padding: 20px;
+            background: var(--white);
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+        
         .highlighted-text span {
             padding: 2px 4px;
             border-radius: 4px;
+            transition: background-color 0.3s ease;
         }
+        
+        .ai-highlight {
+            background-color: rgba(239, 68, 68, 0.2);
+            border-bottom: 2px solid var(--ai-color);
+        }
+        
+        .human-highlight {
+            background-color: rgba(16, 185, 129, 0.2);
+            border-bottom: 2px solid var(--human-color);
+        }
+        
         .btn-download {
-            margin-top: 15px;
-            padding: 8px 15px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--secondary);
+            color: var(--white);
+            padding: 12px 24px;
             border: none;
-            background: #007bff;
-            color: white;
-            border-radius: 4px;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
             cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(139, 92, 246, 0.4);
+            width: 100%;
+        }
+        
+        .btn-download:hover {
+            background: #7c3aed;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 10px -1px rgba(139, 92, 246, 0.5);
+        }
+        
+        .btn-download:active {
+            transform: translateY(0);
+        }
+        
+        .btn-download svg {
+            margin-right: 10px;
+        }
+        
+        @media (max-width: 640px) {
+            body {
+                padding: 20px 10px;
+            }
+            
+            .card {
+                padding: 25px 20px;
+            }
+            
+            h2 {
+                font-size: 24px;
+            }
+            
+            textarea {
+                min-height: 150px;
+            }
         }
     </style>
 </head>
 <body>
+    <div class="card">
+        <h2>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M11 5H6C4.89543 5 4 5.89543 4 7V18C4 19.1046 4.89543 20 6 20H15C16.1046 20 17 19.1046 17 18V13M9 5C9 3.89543 9.89543 3 11 3H13.5858C13.851 3 14.1054 3.10536 14.2929 3.29289L19.7071 8.70711C19.8946 8.89464 20 9.149 20 9.41421V11C20 12.1046 19.1046 13 18 13H15C12.7909 13 11 11.2091 11 9V5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            AI Text Detection
+        </h2>
+        <p class="subtitle">Paste your text below to analyze if it was generated by AI</p>
 
-<h2>Detect AI-Generated Text (DetectGPT)</h2>
+        <form method="POST" id="textForm">
+            {% csrf_token %}
+            <div class="form-container">
+                <textarea name="text_input" id="textInput" placeholder="Paste your text here..." oninput="updateWordCount()">{% if text_input %}{{ text_input }}{% endif %}</textarea>
+                <div class="word-count" id="wordCount">Words: 0</div>
+            </div>
+            
+            <button type="submit" class="btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9.5 11.5L11 13L14.5 9.5M20 12C20 16.4183 16.4183 20 12 20C7.58172 20 4 16.4183 4 12C4 7.58172 7.58172 4 12 4C16.4183 4 20 7.58172 20 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Analyze Text
+            </button>
+        </form>
 
-<form method="POST">
-    {% csrf_token %}
-    <textarea name="text_input" rows="12" cols="90">{% if text_input %}{{ text_input }}{% endif %}</textarea>
+        {% if overall %}
+        <div class="result-box" id="report-box">
+            <div class="ai-score {% if overall > 50 %}ai-high{% else %}ai-low{% endif %}">
+                AI Probability: <strong>{{ overall }}%</strong>
+            </div>
+            
+            <div class="highlighted-text" id="highlight-content">
+                {{ highlight|safe }}
+            </div>
 
-    <br><br>
-    <button type="submit">Analyze Text</button>
-</form>
-
-{% if overall %}
-<div class="result-box" id="report-box">
-    <p class="ai-score">AI Probability: <strong>{{ overall }}%</strong></p>
-    <div class="highlighted-text" id="highlight-content">
-        {{ highlight|safe }}
+            <button class="btn-download" onclick="downloadPDF()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 16L12 8M12 16L9 13M12 16L15 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M8 20H16C17.1046 20 18 19.1046 18 18V15M6 15V18C6 19.1046 6.89543 20 8 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M18 15V9C18 6.79086 16.2091 5 14 5H10C7.79086 5 6 6.79086 6 9V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Download Report (PDF)
+            </button>
+        </div>
+        {% endif %}
     </div>
 
-    <button class="btn-download" onclick="downloadPDF()">Download Report (PDF)</button>
-</div>
-{% endif %}
+    <!-- Required Libraries -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
 <script>
-function downloadPDF() {
-    const { jsPDF } = window.jspdf;
-    const pdf = new jsPDF({ unit: "pt", format: "a4" });
-
-    let title = "AI Text Detection Report";
-    let score = document.querySelector(".ai-score").innerText;
-    let body = document.getElementById("highlight-content").innerText;
-
-    let y = 40;
-    pdf.setFont("Helvetica", "bold");
-    pdf.setFontSize(16);
-    pdf.text(title, 40, y);
-
-    y += 25;
-    pdf.setFontSize(13);
-    pdf.text(score, 40, y);
-
-    pdf.setFont("Helvetica", "normal");
-    y += 25;
-
-    body.split("\n").forEach(line => {
-        if (y > 800) {        // page overflow
-            pdf.addPage();
-            y = 40;
-        }
-        pdf.text(line, 40, y);
-        y += 18;
+    document.addEventListener('DOMContentLoaded', function() {
+        updateWordCount();
     });
 
-    pdf.save("AI_Report.pdf");
-}
+    function updateWordCount() {
+        const textarea = document.getElementById('textInput');
+        const wordCountElement = document.getElementById('wordCount');
+        const text = textarea.value.trim();
+        const wordCount = text === '' ? 0 : text.split(/\s+/).length;
+        wordCountElement.textContent = `Words: ${wordCount}`;
+    }
+
+    function downloadPDF() {
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ unit: "mm", format: "a4" });
+
+        // Target element containing highlighted AI/Human text
+        const reportElement = document.getElementById('report-box');
+
+        // Convert element to canvas (keeps background/highlight colors)
+        html2canvas(reportElement, {
+            scale: 2,
+            useCORS: true,
+        }).then((canvas) => {
+            const imgData = canvas.toDataURL("image/png");
+
+            const imgWidth = 190; // A4 width minus margins
+            const pageHeight = pdf.internal.pageSize.height;
+            const imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+            let heightLeft = imgHeight;
+            let position = 10;
+
+            pdf.addImage(imgData, "PNG", 10, position, imgWidth, imgHeight);
+            heightLeft -= pageHeight;
+
+            // Create additional pages if content is longer than one A4 page
+            while (heightLeft > 0) {
+                pdf.addPage();
+                position = heightLeft - imgHeight + 10;
+                pdf.addImage(imgData, "PNG", 10, position, imgWidth, imgHeight);
+                heightLeft -= pageHeight;
+            }
+
+            pdf.save("AI_Text_Detection_Report.pdf");
+        });
+    }
 </script>
+
 
 </body>
 </html>

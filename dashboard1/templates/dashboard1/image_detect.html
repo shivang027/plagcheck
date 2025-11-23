@@ -1,69 +1,442 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Face Detector</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        body { font-family: Arial; background: #f7f7f7; padding: 40px; }
-        .box { background: #fff; padding: 20px; border-radius: 6px; width: 500px; margin: auto; text-align: center; }
-        img { width: 260px; border-radius: 6px; margin-top: 15px; }
-        table { width: 100%; margin-top: 20px; border-collapse: collapse; }
-        th, td { padding: 8px; border-bottom: 1px solid #ddd; }
-        .ai { color: red; font-weight: bold; }
-        .real { color: green; font-weight: bold; }
-        #previewImg { display: none; }
+        :root {
+            --primary: #3b82f6;
+            --primary-light: rgba(59, 130, 246, 0.1);
+            --secondary: #8b5cf6;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --border: #e2e8f0;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --ai-color: #ef4444;
+            --real-color: #10b981;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0f4ff 0%, #e6f0ff 100%);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding: 40px 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .card {
+            background: var(--white);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 2px 2px 20px gray;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-align: center;
+            background: linear-gradient(to right, rgb(208, 0, 0),rgb(136, 13, 30));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        
+        .subtitle {
+            color: black;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        
+        .upload-area {
+            border: 2px dashed rgb(137, 87, 55);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+             background: rgba(242, 106, 141,0.5);
+            text-align: center;
+        }
+        
+        
+        .upload-area.highlight {
+            border-color: rgb(137, 87, 55);
+            background: rgba(242, 106, 141,0.5);
+        }
+        
+        .file-input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            background: rgba(242, 106, 141,0.5);
+            cursor: pointer;
+        }
+        
+        .file-input:hover {
+            border-color: rgb(137, 87, 55);
+        }
+        
+        .file-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+        
+        .file-types {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+        
+        .preview-container {
+            margin: 25px 0;
+            text-align: center;
+        }
+        
+        #previewImg {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            display: none;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(to right,rgb(208, 0, 0),rgb(136, 13, 30));
+            color: var(--white);
+            padding: 14px 28px;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.4);
+            width: 100%;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 10px -1px rgba(59, 130, 246, 0.5);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .btn svg {
+            margin-right: 10px;
+        }
+        
+        .result-section {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border);
+        }
+        
+        h2 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .status {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .ai {
+            color: var(--ai-color);
+        }
+        
+        .real {
+            color: var(--real-color);
+        }
+        
+        .confidence-container {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            gap: 15px;
+        }
+        
+        .confidence-box {
+            flex: 1;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+        
+        .ai-confidence {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+        
+        .real-confidence {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+        
+        .confidence-value {
+            font-size: 24px;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+        
+        .ai-confidence .confidence-value {
+            color: var(--ai-color);
+        }
+        
+        .real-confidence .confidence-value {
+            color: var(--real-color);
+        }
+        
+        table {
+            width: 100%;
+            margin-top: 10px;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            background: var(--white);
+        }
+        
+        thead {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        }
+        
+        th {
+            padding: 16px 20px;
+            text-align: left;
+            color: var(--white);
+            font-weight: 600;
+            font-size: 15px;
+        }
+        
+        th:first-child {
+            border-top-left-radius: 12px;
+        }
+        
+        th:last-child {
+            border-top-right-radius: 12px;
+        }
+        
+        tbody tr:nth-child(odd) {
+            background-color: rgb(218, 180, 157);
+            color: black;
+        }
+        
+        tbody tr:nth-child(even) {
+            background-color: rgb(137, 87, 55);
+            color: white;
+        }
+        
+        tbody tr {
+            transition: background-color 0.2s ease;
+        }
+        
+        tbody tr:hover {
+            background-color: rgba(59, 130, 246, 0.2);
+        }
+        
+        td {
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        @media (max-width: 640px) {
+            body {
+                padding: 20px 10px;
+            }
+            
+            .card {
+                padding: 25px 20px;
+            }
+            
+            h1 {
+                font-size: 26px;
+            }
+            
+            .confidence-container {
+                flex-direction: column;
+            }
+            
+            th, td {
+                padding: 12px 15px;
+            }
+        }
     </style>
 </head>
 <body>
-<div class="box">
-    <h1>AI Face Detector</h1>
+    <div class="card">
+        <h1>
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 11C10.6569 11 12 9.65685 12 8C12 6.34315 10.6569 5 9 5C7.34315 5 6 6.34315 6 8C6 9.65685 7.34315 11 9 11Z" stroke="currentColor" stroke-width="2"/>
+                <path d="M15 7H16C16.7956 7 17.5587 7.31607 18.1213 7.87868C18.6839 8.44129 19 9.20435 19 10V15C19 15.7956 18.6839 16.5587 18.1213 17.1213C17.5587 17.6839 16.7956 18 16 18H8C7.20435 18 6.44129 17.6839 5.87868 17.1213C5.31607 16.5587 5 15.7956 5 15V10C5 9.20435 5.31607 8.44129 5.87868 7.87868C6.44129 7.31607 7.20435 7 8 7H9" stroke="currentColor" stroke-width="2"/>
+                <path d="M15 11C15.7956 11 16.5587 11.3161 17.1213 11.8787C17.6839 12.4413 18 13.2044 18 14V16C18 16.5304 17.7893 17.0391 17.4142 17.4142C17.0391 17.7893 16.5304 18 16 18H8C7.46957 18 6.96086 17.7893 6.58579 17.4142C6.21071 17.0391 6 16.5304 6 16V14C6 13.2044 6.31607 12.4413 6.87868 11.8787C7.44129 11.3161 8.20435 11 9 11" stroke="currentColor" stroke-width="2"/>
+                <path d="M2 8H4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M2 12H4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M2 16H4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M20 8H22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M20 12H22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M20 16H22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            AI Face Detector
+        </h1>
+        <p class="subtitle">Upload an image to detect if it contains an AI-generated or real human face</p>
 
-    <form action="" method="POST" enctype="multipart/form-data">
-        {% csrf_token %}
+        <form action="" method="POST" enctype="multipart/form-data" id="uploadForm">
+            {% csrf_token %}
+            <div class="upload-area" id="uploadArea">
+                <input type="file" name="image" id="imageInput" class="file-input" accept="image/*" required>
+                <p class="file-types">Accepted formats: JPG, PNG, JPEG, WEBP</p>
+            </div>
+            
+            <div class="preview-container">
+                <img id="previewImg" alt="Preview Image">
+            </div>
+            
+            <button type="submit" class="btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 10C9.55228 10 10 9.55228 10 9C10 8.44772 9.55228 8 9 8C8.44772 8 8 8.44772 8 9C8 9.55228 8.44772 10 9 10Z" fill="currentColor"/>
+                    <path d="M12 2C13.3132 2 14.6136 2.25866 15.8268 2.7612C17.0401 3.26375 18.1425 4.00035 19.0711 4.92893C19.9997 5.85752 20.7362 6.95991 21.2388 8.17317C21.7413 9.38642 22 10.6868 22 12C22 14.6522 20.9464 17.1957 19.0711 19.0711C17.1957 20.9464 14.6522 22 12 22C10.6868 22 9.38642 21.7413 8.17317 21.2388C6.95991 20.7362 5.85752 19.9997 4.92893 19.0711C3.05357 17.1957 2 14.6522 2 12C2 9.34784 3.05357 6.8043 4.92893 4.92893C6.8043 3.05357 9.34784 2 12 2ZM12 20C14.1217 20 16.1566 19.1571 17.6569 17.6569C19.1571 16.1566 20 14.1217 20 12C20 9.87827 19.1571 7.84344 17.6569 6.34315C16.1566 4.84285 14.1217 4 12 4C9.87827 4 7.84344 4.84285 6.34315 6.34315C4.84285 7.84344 4 9.87827 4 12C4 14.1217 4.84285 16.1566 6.34315 17.6569C7.84344 19.1571 9.87827 20 12 20ZM12 7C14.7614 7 17 9.23858 17 12C17 12.7956 16.6839 13.5587 16.1213 14.1213C15.5587 14.6839 14.7956 15 14 15H10C9.20435 15 8.44129 14.6839 7.87868 14.1213C7.31607 13.5587 7 12.7956 7 12C7 9.23858 9.23858 7 12 7Z" fill="currentColor"/>
+                </svg>
+                Detect Face
+            </button>
+        </form>
 
-        <input type="file" name="image" id="imageInput" accept="image/*" required>
-        <br><br>
+        {% if result %}
+        <div class="result-section">
+            <h2>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Detection Result
+            </h2>
+            
+            <div class="status">
+                Status:
+                {% if result.is_ai_generated %}
+                    <span class="ai">AI-Generated</span>
+                {% else %}
+                    <span class="real">Real Human Face</span>
+                {% endif %}
+            </div>
 
-        <!-- live preview (no save, no base64) -->
-        <img id="previewImg" alt="Preview Image">
+            <div class="confidence-container">
+                <div class="confidence-box ai-confidence">
+                    <div>AI Confidence</div>
+                    <div class="confidence-value">{{ result.ai_confidence }}%</div>
+                </div>
+                <div class="confidence-box real-confidence">
+                    <div>Real Confidence</div>
+                    <div class="confidence-value">{{ result.real_confidence }}%</div>
+                </div>
+            </div>
 
-        <br><br>
-        <button type="submit">Detect</button>
-    </form>
+            <h3>Top Predictions</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Prediction</th>
+                        <th>Confidence</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for key, val in result.top_predictions.items %}
+                    <tr>
+                        <td>{{ key }}</td>
+                        <td>{{ val }}%</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endif %}
+    </div>
 
-    {% if result %}
-        <h2>Result:</h2>
-        <p>Status:
-            {% if result.is_ai_generated %}
-                <span class="ai">AI-Generated</span>
-            {% else %}
-                <span class="real">Real Human Face</span>
-            {% endif %}
-        </p>
-
-        <p><b>AI Confidence:</b> {{ result.ai_confidence }}%</p>
-        <p><b>Real Confidence:</b> {{ result.real_confidence }}%</p>
-
-        <table>
-            <tr><th>Top Predictions</th><th>Confidence</th></tr>
-            {% for key, val in result.top_predictions.items %}
-            <tr>
-                <td>{{ key }}</td>
-                <td>{{ val }}%</td>
-            </tr>
-            {% endfor %}
-        </table>
-    {% endif %}
-</div>
-
-<script>
-document.getElementById("imageInput").addEventListener("change", function(event) {
-    let file = event.target.files[0];
-    if (file) {
-        document.getElementById("previewImg").src = URL.createObjectURL(file);
-        document.getElementById("previewImg").style.display = "block";
-    }
-});
-</script>
-
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const fileInput = document.getElementById('imageInput');
+            const previewImg = document.getElementById('previewImg');
+            const uploadArea = document.getElementById('uploadArea');
+            
+            // Update preview when a file is selected
+            fileInput.addEventListener('change', function(event) {
+                let file = event.target.files[0];
+                if (file) {
+                    previewImg.src = URL.createObjectURL(file);
+                    previewImg.style.display = 'block';
+                }
+            });
+            
+            // Add drag and drop functionality
+            uploadArea.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                uploadArea.classList.add('highlight');
+            });
+            
+            uploadArea.addEventListener('dragleave', function() {
+                uploadArea.classList.remove('highlight');
+            });
+            
+            uploadArea.addEventListener('drop', function(e) {
+                e.preventDefault();
+                uploadArea.classList.remove('highlight');
+                
+                if (e.dataTransfer.files.length) {
+                    fileInput.files = e.dataTransfer.files;
+                    previewImg.src = URL.createObjectURL(e.dataTransfer.files[0]);
+                    previewImg.style.display = 'block';
+                }
+            });
+        });
+    </script>
 </body>
 </html>

@@ -42,7 +42,7 @@
             --gray: #64748b;
             --dark: #1e293b;
             --dark-gray: #334155;
-            --card-bg: #ffffff;
+            --card-bg: #ffff;
             --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
             --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
             --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
@@ -67,7 +67,7 @@
 
         /* Header Styles */
         header {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            background: linear-gradient(135deg, rgb(136, 13, 30),rgb(221, 45, 74));
             color: white;
             padding: 16px 0;
             box-shadow: var(--shadow-lg);
@@ -90,8 +90,8 @@
 
         .logo-icon {
             font-size: 28px;
-            background: rgba(255, 255, 255, 0.9);
-            color: var(--primary);
+            
+            color: white;
             width: 58px;
             height: 48px;
             border-radius: var(--border-radius);
@@ -99,7 +99,7 @@
             align-items: center;
             justify-content: center;
             font-weight: 700;
-            box-shadow: var(--shadow);
+            
         }
 
         .logo-text {
@@ -139,17 +139,26 @@
         }
 
         .btn-primary {
-            background: var(--accent);
+            background: rgb(152, 35, 51);
             color: white;
             box-shadow: var(--shadow);
         }
 
         .btn-primary:hover {
-            background: var(--accent-dark);
+            background: rgb(70, 3, 12);
             transform: translateY(-2px);
             box-shadow: var(--shadow-lg);
         }
-
+        .btn-warning{
+            background: transparent;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            color: white;
+        }
+        .btn-warning:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: white;
+            transform: translateY(-2px);
+        }
         /* Hero Section */
         .hero {
             text-align: center;
@@ -161,7 +170,7 @@
         .hero h1 {
             font-size: 48px;
             margin-bottom: 20px;
-            background: linear-gradient(to right, var(--primary), var(--secondary));
+            background: linear-gradient(to right, rgb(208, 0, 0),rgb(136, 13, 30));
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
@@ -186,6 +195,9 @@
             margin-bottom: 40px;
             font-size: 36px;
             color: var(--dark);
+            background: linear-gradient(to right,rgb(136, 13, 30),rgb(0,0,0));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
             font-weight: 700;
             position: relative;
         }
@@ -198,7 +210,7 @@
             transform: translateX(-50%);
             width: 80px;
             height: 4px;
-            background: linear-gradient(to right, var(--primary), var(--secondary));
+            background: linear-gradient(to right, rgb(136, 13, 30),rgb(0,0,0));
             border-radius: 2px;
         }
 
@@ -212,7 +224,7 @@
             background: var(--card-bg);
             border-radius: var(--border-radius-lg);
             overflow: hidden;
-            box-shadow: var(--shadow);
+            box-shadow: 2px 2px 10px gray;
             transition: var(--transition);
             display: flex;
             flex-direction: column;
@@ -223,13 +235,14 @@
         }
 
         .card:hover {
-            transform: translateY(-8px);
-            box-shadow: var(--shadow-xl);
+            transform: translateY(-4px);
+           /* box-shadow: var(--shadow-xl);*/
+           
         }
 
         .card-icon {
             height: 140px;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            background: linear-gradient(to right,rgb(136, 13, 30),rgb(221, 45, 74));
             display: flex;
             align-items: center;
             justify-content: center;
@@ -273,7 +286,7 @@
         .card-btn {
             align-self: flex-start;
             padding: 12px 24px;
-            background: var(--primary);
+            background: linear-gradient(to right,rgb(136, 13, 30),rgb(221, 45, 74));
             color: white;
             border: none;
             border-radius: var(--border-radius);
@@ -287,8 +300,7 @@
         }
 
         .card-btn:hover {
-            background: var(--primary-dark);
-            transform: translateY(-2px);
+            transform: translateY(-1px);
             box-shadow: var(--shadow-lg);
         }
 
@@ -301,7 +313,7 @@
             background: var(--card-bg);
             border-radius: var(--border-radius-lg);
             padding: 40px;
-            box-shadow: var(--shadow-lg);
+            box-shadow: 2px 2px 20px gray;
             border: 1px solid rgba(0, 0, 0, 0.05);
         }
 
@@ -314,12 +326,14 @@
 
         .voting-title {
             font-size: 28px;
-            color: var(--dark);
+            background: linear-gradient(to right,rgb(136, 13, 30),rgb(0,0,0));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
             font-weight: 700;
         }
 
         .score-display {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            background: linear-gradient(135deg,rgb(136, 13, 30),rgb(221, 45, 74));
             color: white;
             padding: 10px 20px;
             border-radius: 50px;
@@ -385,23 +399,22 @@
         }
 
         .vote-real {
-            background: var(--success);
+            background-color: rgb(0, 24, 69);
             color: white;
         }
 
         .vote-real:hover {
-            background: var(--success-dark);
             transform: translateY(-2px);
             box-shadow: var(--shadow-lg);
         }
 
         .vote-ai {
-            background: var(--danger);
+            background: rgb(46, 112, 236);
             color: white;
         }
 
         .vote-ai:hover {
-            background: var(--danger-dark);
+            background: rgb(49, 96, 182);
             transform: translateY(-2px);
             box-shadow: var(--shadow-lg);
         }
@@ -428,7 +441,7 @@
         }
 
         .show-more-btn {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            background: linear-gradient(135deg, rgb(136, 13, 30),rgb(221, 45, 74));
             color: white;
             border: none;
             padding: 14px 32px;

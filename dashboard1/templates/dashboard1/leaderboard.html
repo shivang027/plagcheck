@@ -15,13 +15,13 @@
             margin: 50px auto;
             background: white;
             border-radius: 10px;
-            box-shadow: 0 0 15px rgba(0,0,0,0.15);
+            box-shadow: 2px 2px 20px gray;
             padding: 25px;
         }
         h1 {
             text-align: center;
             margin-bottom: 30px;
-            color: #333;
+            color: rgb(70,3,12);
         }
         table {
             width: 100%;
@@ -29,7 +29,7 @@
         }
         th {
             padding: 12px;
-            background: #007bff;
+            background: linear-gradient(to right, rgb(208, 0, 0),rgb(136, 13, 30));
             color: white;
             font-size: 18px;
         }
@@ -39,12 +39,18 @@
             text-align: center;
             border-bottom: 1px solid #ddd;
         }
-        tr:nth-child(odd) {
-            background: #f1f7ff;
+        tbody tr:nth-child(even) {
+            background-color: rgb(137, 87, 55);
+            color: black;
         }
+
+        tbody tr:nth-child(odd) {
+            background-color: rgb(218, 180, 157);
+            color: black !important;
+        } 
         .rank {
             font-weight: bold;
-            color: #007bff;
+            color: black;
         }
         .back-btn {
             margin-top: 20px;
@@ -54,13 +60,11 @@
         .back-btn a {
             text-decoration: none;
             padding: 10px 20px;
-            background: #007bff;
+            background: linear-gradient(to right,rgb(208, 0, 0),rgb(136, 13, 30));
             color: #fff;
             border-radius: 6px;
         }
-        .back-btn a:hover {
-            background: #0056c7;
-        }
+        
     </style>
 </head>
 <body>
