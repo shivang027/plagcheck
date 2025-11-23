@@ -44,7 +44,7 @@ def highlight_html(text):
 
     html = ""
     for item in analysis:
-        if item["ai_percent"] > 70:
+        if item["ai_percent"] > 50:
             html += f"<span style='color:red; font-weight:bold'>{item['sentence']}</span> "
         else:
             html += f"<span>{item['sentence']}</span> "
