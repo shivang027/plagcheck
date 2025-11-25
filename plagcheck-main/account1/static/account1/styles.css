@@ -1,0 +1,9 @@
+body.light-theme {
+  background: #fff;
+  color: #2f2e2e;
+}
+
+body.dark-theme {
+  background: #121212;
+  color: #fff;
+}

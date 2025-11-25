@@ -1,0 +1,90 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f0f2f5;
+}
+
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.auth-box {
+    width: 350px;
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 6px 0 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.btn {
+    width: 100%;
+    padding: 10px;
+    background: #0066ff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn:hover {
+    background: #004acc;
+}
+
+.switch-link {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.switch-link a {
+    color: #0066ff;
+    text-decoration: none;
+}
+
+.msg-box {
+    margin-bottom: 10px;
+}
+
+.msg {
+    padding: 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+}
+
+.msg.error {
+    background: #ffdddd;
+    color: #b80000;
+}
+
+.msg.success {
+    background: #d4ffd4;
+    color: #006600;
+}
+
+.error-text {
+    color: red;
+    font-size: 13px;
+    margin-top: -10px;
+    margin-bottom: 10px;
+}
